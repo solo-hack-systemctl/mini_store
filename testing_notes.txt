@@ -1,0 +1,14 @@
+
+
+MISSING PRODUCT_ID
+Test: Accessed order.php without product_id
+Result: PHP warning (Undefined array key "product_id")
+Fix: Added isset($_GET["product_id"]) check, displayed message with link back to products page, and exited script
+Lesson: Always validate GET input before using it to prevent runtime errors and improve user experience
+
+FAKE PRODUCT_ID
+Test: Accessed order.php with a non-existent product_id (e.g., 999999)
+Result: Blank page (no output displayed)
+Fix: Checked if database query returned a result using fetch_assoc(); if not, displayed "Product not found" message with
+navigation link
+Lesson: A successful query does not guarantee data exists—always validate query results to avoid empty or broken pages
